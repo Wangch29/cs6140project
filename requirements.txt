@@ -1,0 +1,10 @@
+numpy
+pandas
+librosa
+scikit-learn
+matplotlib
+joblib
+soundfile
+yt-dlp
+imageio-ffmpeg
+torch
