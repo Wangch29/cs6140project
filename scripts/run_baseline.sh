@@ -285,6 +285,8 @@ main() {
 
   if [[ "${SKIP_QC}" -eq 1 ]]; then
     log "Skipping dataset QC by request"
+  elif [[ ! -f "${PROJECT_ROOT}/data/raw/pre_sample/sample_a_speech.wav" ]]; then
+    log "Skipping dataset QC; reference audio samples not bundled in this checkout"
   elif should_run_stage "${PROJECT_ROOT}/outputs/qc_reports/file_level_qc.csv"; then
     run_python src/qc_dataset.py
   else

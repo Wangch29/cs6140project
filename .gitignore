@@ -1,0 +1,74 @@
+# --- Project-specific large / generated artifacts ---
+docs/
+outputs/
+report/
+tmp/
+data/
+# Keep small seed assets committed so a fresh clone can rebuild:
+!data/raw/
+data/raw/*
+!data/raw/ontology.json
+# The 101 MB AudioSet CSV is fetched by scripts/run_baseline.sh
+.cache/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Jupyter / IPython
+.ipynb_checkpoints/
+.jupyter/
+profile_default/
+
+# Testing / coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Editors / IDEs ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# --- Matplotlib / misc caches ---
+.matplotlib/
+
+# --- Claude Code local config ---
+.claude/
+
+# --- Secrets / env files ---
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# --- Logs ---
+*.log
+logs/
