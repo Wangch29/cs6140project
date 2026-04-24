@@ -257,7 +257,7 @@ main() {
 
   if [[ "${SKIP_DOWNLOAD}" -eq 1 ]]; then
     log "Skipping audio download by request"
-  elif [[ "${FORCE_RUN}" -eq 1 || ! has_downloaded_audio ]]; then
+  elif [[ "${FORCE_RUN}" -eq 1 ]] || ! has_downloaded_audio; then
     download_args=(
       download_segments.py
       --cleanup-cache
