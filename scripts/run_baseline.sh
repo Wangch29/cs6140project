@@ -177,6 +177,24 @@ run_python() {
   "${PYTHON}" "$@"
 }
 
+fetch_audioset_seed_csv() {
+  local target="${PROJECT_ROOT}/data/raw/unbalanced_train_segments.csv"
+  local url="http://storage.googleapis.com/us_audioset/youtube_corpus/v1/csv/unbalanced_train_segments.csv"
+  if [[ -s "${target}" ]]; then
+    return 0
+  fi
+  mkdir -p "${PROJECT_ROOT}/data/raw"
+  log "Downloading AudioSet seed CSV (~101 MB) to ${target}"
+  if command -v curl >/dev/null 2>&1; then
+    curl -fL --retry 3 -o "${target}" "${url}" || fail "Failed to download AudioSet CSV from ${url}"
+  elif command -v wget >/dev/null 2>&1; then
+    wget -O "${target}" "${url}" || fail "Failed to download AudioSet CSV from ${url}"
+  else
+    fail "Neither curl nor wget is available to download ${url}"
+  fi
+  [[ -s "${target}" ]] || fail "AudioSet CSV download produced an empty file: ${target}"
+}
+
 should_run_stage() {
   local output_path="$1"
   if [[ "${FORCE_RUN}" -eq 1 ]]; then
@@ -229,6 +247,7 @@ main() {
 
   cd "${PROJECT_ROOT}"
   setup_python
+  fetch_audioset_seed_csv
 
   if should_run_stage "${PROJECT_ROOT}/data/filtered_segments/class_1_manifest.csv" || should_run_stage "${PROJECT_ROOT}/data/filtered_segments/class_0_manifest.csv"; then
     run_python src/fetch_dataset.py --samples-per-class 2000 --seed 6140
